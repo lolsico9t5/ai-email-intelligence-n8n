@@ -1,0 +1,449 @@
+{
+  "name": "AI Email Intelligence System",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "filters": {}
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -288,
+        64
+      ],
+      "id": "c8c90928-b9cc-4211-a3ee-12853de6fff5",
+      "name": "Gmail Trigger"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "308117b5-4915-409b-8949-eafeb444e20a",
+              "name": "=parsed",
+              "value": "={{ JSON.parse($json.message.content.match(/\\{[\\s\\S]*\\}/)[0]) }}",
+              "type": "object"
+            },
+            {
+              "id": "af0e022f-d683-4dec-9116-87ce9b5fe7d7",
+              "name": "snippet",
+              "value": "={{ $json.message.content }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        208,
+        64
+      ],
+      "id": "c7cfa91a-9720-4952-866a-e661c0c76ab1",
+      "name": "Parse Data Summarizer"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:11434/api/chat",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"model\": \"llama3\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"Return ONLY valid JSON:\\nOutput Format:\\n{\\n\\\"important\\\": true or false,\\n\\\"priority\\\":\\\"high\\\",\\\"medium\\\" or \\\"low\\\",\\n\\\"category\\\":\\\"meeting\\\",\\\"support\\\",\\\"invoice\\\", or \\\"other\\\",\\n\\\"summary\\\": \\\"short summary\\\",\\n\\\"action_items\\\":[tasks],\\n\\\"meeting_date\\\": \\\"YYYY-MM-DD or null\\\"\\n}\\nRules:\\n- important: requires action or response\\n- Keep summary short\\n- Return empty array if no action items\\n- Return null if no meeting date\\nEmail:\\n{{ $json.snippet }}\"\n    }\n  ],\n  \"stream\": false,\n  \"options\": {\n    \"num_predict\": 1024\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -48,
+        64
+      ],
+      "id": "42287ed3-bac9-4839-b2da-ddc52e929c79",
+      "name": "1ST OLLAMA",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:11434/api/chat",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{\n  {\n    \"model\": \"llama3\",\n    \"messages\": [\n      {\n        \"role\": \"user\",\n        \"content\": \"Return ONLY valid JSON:\\nOutput Format:\\n{\\n\\\"important\\\": true or false,\\n\\\"priority\\\":\\\"high\\\",\\\"medium\\\" or \\\"low\\\",\\n\\\"category\\\":\\\"meeting\\\",\\\"support\\\",\\\"invoice\\\", or \\\"other\\\",\\n\\\"summary\\\": \\\"short summary\\\",\\n\\\"action_items\\\":[tasks],\\n\\\"meeting_date\\\": \\\"YYYY-MM-DD or null\\\"\\n}\\nRules:\\n- important: requires action or response\\n- Keep summary short\\n- Return empty array if no action items\\n- Return null if no meeting date\\nEmail:\\n\" + $json.snippet\n      }\n    ],\n    \"stream\": false,\n    \"options\": {\n      \"num_predict\": 1024\n    }\n  }\n}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        720,
+        288
+      ],
+      "id": "6f4eb790-7822-42a2-ac15-17043d484cc7",
+      "name": "2ND OLLAMA",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "308117b5-4915-409b-8949-eafeb444e20a",
+              "name": "=parsed",
+              "value": "={{ JSON.parse($json.message.content.match(/\\{[\\s\\S]*\\}/)[0]) }}",
+              "type": "object"
+            },
+            {
+              "id": "af0e022f-d683-4dec-9116-87ce9b5fe7d7",
+              "name": "snippet",
+              "value": "={{ $json.message.content.replace(/```json|```/g, '') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        944,
+        288
+      ],
+      "id": "3601a98b-6694-4d6c-af22-c76968d05d08",
+      "name": "Clear 2nd Ollama Output"
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "dataSourceId": {
+          "__rl": true,
+          "value": "YOUR_NOTION_DATA_SOURCE_ID",
+          "mode": "id"
+        },
+        "title": "n8n Data",
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Category|select",
+              "selectValue": "={{ $json.parsed.category }}"
+            },
+            {
+              "key": "Summary|rich_text",
+              "textContent": "={{ $json.parsed.summary }}"
+            },
+            {
+              "key": "=Meeting Date|date",
+              "date": "={{ $json.parsed.meeting_date ? DateTime.fromISO($json.parsed.meeting_date).toISO() : $now.toISO() }}",
+              "timezone": "Asia/Kolkata"
+            },
+            {
+              "key": "Priority|select",
+              "selectValue": "={{ $json.parsed.priority }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 3,
+      "position": [
+        768,
+        -128
+      ],
+      "id": "76e4cb78-a7e0-479f-acd8-472fb1b12743",
+      "name": "Create a database page"
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "dataSourceId": {
+          "__rl": true,
+          "value": "YOUR_NOTION_DATA_SOURCE_ID",
+          "mode": "id"
+        },
+        "title": "n8n Data",
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Category|select",
+              "selectValue": "={{ $json.parsed.category }}"
+            },
+            {
+              "key": "Summary|rich_text",
+              "textContent": "={{ $json.parsed.summary }}"
+            },
+            {
+              "key": "=Meeting Date|date",
+              "date": "={{ $json.parsed.meeting_date ? DateTime.fromISO($json.parsed.meeting_date).toISO() : $now.toISO() }}",
+              "timezone": "Asia/Kolkata"
+            },
+            {
+              "key": "Priority|select",
+              "selectValue": "={{ $json.parsed.priority }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 3,
+      "position": [
+        1680,
+        272
+      ],
+      "id": "dfd4019f-f766-4faf-ad1d-1afcc7b7b2b0",
+      "name": "Create a database page1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "3c8a375d-8884-4167-9ff3-5af681fbe32a",
+              "leftValue": "={{ $json.parsed.summary }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "c6f105d6-a629-418f-8272-009c5e379171",
+              "leftValue": "={{ $json.parsed.category }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "eb3bc3bd-b803-41e1-b50b-a5824a35c92b",
+              "leftValue": "={{ $json.parsed.priority }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        464,
+        64
+      ],
+      "id": "209aaf21-4f50-45e0-bf4c-498944f0e97f",
+      "name": "Ollama Validation"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "308117b5-4915-409b-8949-eafeb444e20a",
+              "name": "=parsed",
+              "value": "={{ JSON.parse($json.message.content.match(/\\{[\\s\\S]*\\}/)[0]) }}",
+              "type": "object"
+            },
+            {
+              "id": "af0e022f-d683-4dec-9116-87ce9b5fe7d7",
+              "name": "snippet",
+              "value": "={{ $json.message.content }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1184,
+        288
+      ],
+      "id": "594a62d2-e9b4-4df2-9f0d-124ad8aec8b3",
+      "name": "Parse Data Summarizer2"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "3c8a375d-8884-4167-9ff3-5af681fbe32a",
+              "leftValue": "={{ $json.parsed.summary }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "c6f105d6-a629-418f-8272-009c5e379171",
+              "leftValue": "={{ $json.parsed.category }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "eb3bc3bd-b803-41e1-b50b-a5824a35c92b",
+              "leftValue": "={{ $json.parsed.priority }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1392,
+        288
+      ],
+      "id": "a438227b-046b-44d1-b100-db0f0756ce0c",
+      "name": "Ollama Validation1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "1ST OLLAMA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Data Summarizer": {
+      "main": [
+        [
+          {
+            "node": "Ollama Validation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1ST OLLAMA": {
+      "main": [
+        [
+          {
+            "node": "Parse Data Summarizer",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "2ND OLLAMA": {
+      "main": [
+        [
+          {
+            "node": "Clear 2nd Ollama Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clear 2nd Ollama Output": {
+      "main": [
+        [
+          {
+            "node": "Parse Data Summarizer2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama Validation": {
+      "main": [
+        [
+          {
+            "node": "Create a database page",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "2ND OLLAMA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Data Summarizer2": {
+      "main": [
+        [
+          {
+            "node": "Ollama Validation1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama Validation1": {
+      "main": [
+        [
+          {
+            "node": "Create a database page1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "nodeGroups": [],
+  "tags": []
+}
