@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="337" viewBox="0 0 980 337" role="img" aria-labelledby="t d"><title id="t">Four local email classifications</title><desc id="d">Four fictional emails cycle through their actual llama3 outputs. All fields and messages are also available in the README.</desc><style>.case{opacity:0}.case0{opacity:1}@keyframes pick0{0%{opacity:1}25%{opacity:0}50%{opacity:0}75%{opacity:0}100%{opacity:1}}.case0{animation:pick0 24s step-end infinite}@keyframes pick1{0%{opacity:0}25%{opacity:1}50%{opacity:0}75%{opacity:0}100%{opacity:0}}.case1{animation:pick1 24s step-end infinite}@keyframes pick2{0%{opacity:0}25%{opacity:0}50%{opacity:1}75%{opacity:0}100%{opacity:0}}.case2{animation:pick2 24s step-end infinite}@keyframes pick3{0%{opacity:0}25%{opacity:0}50%{opacity:0}75%{opacity:1}100%{opacity:0}}.case3{animation:pick3 24s step-end infinite}@media(prefers-reduced-motion:reduce){.case{animation:none}}</style>
+<rect x="0" y="0" width="980" height="337" rx="12" fill="#18283a"/>
+<rect x="427" y="12" width="541" height="313" rx="7" fill="#edf3f3"/>
+<text x="28" y="41" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="650" fill="#9dc4d0" letter-spacing="1.6">SAMPLE INBOX</text>
+<text x="28" y="80" font-family="Georgia,serif" font-size="33" font-weight="400" fill="#f2f1e8" >Messages</text>
+<text x="391" y="76" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="500" fill="#b7d3d8" text-anchor="end">Priority</text>
+<path d="M27 103H400" fill="none" stroke="#394a59"/>
+<text x="40" y="133" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="550" fill="#dce5ec" >Checkout incident</text>
+<text x="382" y="133" font-family="Consolas,monospace" font-size="14" font-weight="400" fill="#b5c7cf" text-anchor="end">high</text>
+<path d="M27 158H400" fill="none" stroke="#394a59"/>
+<text x="40" y="188" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="550" fill="#dce5ec" >Release review</text>
+<text x="382" y="188" font-family="Consolas,monospace" font-size="14" font-weight="400" fill="#b5c7cf" text-anchor="end">high</text>
+<path d="M27 213H400" fill="none" stroke="#394a59"/>
+<text x="40" y="243" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="550" fill="#dce5ec" >Hosting invoice</text>
+<text x="382" y="243" font-family="Consolas,monospace" font-size="14" font-weight="400" fill="#b5c7cf" text-anchor="end">high</text>
+<path d="M27 268H400" fill="none" stroke="#394a59"/>
+<text x="40" y="298" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="550" fill="#dce5ec" >Product newsletter</text>
+<text x="382" y="298" font-family="Consolas,monospace" font-size="14" font-weight="400" fill="#b5c7cf" text-anchor="end">low</text>
+<g class="case case0">
+<rect x="26" y="109" width="372" height="43" rx="5" fill="#29495b"/>
+<rect x="26" y="111" width="3" height="39" rx="2" fill="#8bcebc"/>
+<text x="40" y="136" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="650" fill="#fffaf1" >Checkout incident</text>
+<text x="382" y="136" font-family="Consolas,monospace" font-size="14" font-weight="500" fill="#c8ebe2" text-anchor="end">high</text>
+<text x="453" y="51" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" fill="#446775" letter-spacing="1.5">PARSED RESPONSE</text>
+<text x="941" y="51" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#536776" text-anchor="end">Ollama / llama3</text>
+<path d="M453 68H942" fill="none" stroke="#bdd0d1"/>
+<text x="452" y="109" font-family="Georgia,serif" font-size="24" font-weight="400" fill="#1b3443" >Error on checkout for every customer</text>
+<path d="M453 183H942" fill="none" stroke="#c4d3d5"/>
+<text x="454" y="209" font-family="Consolas,monospace" font-size="17" font-weight="400" fill="#536e7d" >category</text>
+<text x="659" y="209" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="650" fill="#1c4253" >support</text>
+<path d="M453 224H942" fill="none" stroke="#c4d3d5"/>
+<text x="454" y="250" font-family="Consolas,monospace" font-size="17" font-weight="400" fill="#536e7d" >priority</text>
+<text x="659" y="250" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="650" fill="#1c4253" >high</text>
+<path d="M453 265H942" fill="none" stroke="#c4d3d5"/>
+<text x="454" y="291" font-family="Consolas,monospace" font-size="17" font-weight="400" fill="#536e7d" >meeting_date</text>
+<text x="659" y="291" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="650" fill="#1c4253" >null</text>
+</g>
+<g class="case case1">
+<rect x="26" y="164" width="372" height="43" rx="5" fill="#29495b"/>
+<rect x="26" y="166" width="3" height="39" rx="2" fill="#8bcebc"/>
+<text x="40" y="191" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="650" fill="#fffaf1" >Release review</text>
+<text x="382" y="191" font-family="Consolas,monospace" font-size="14" font-weight="500" fill="#c8ebe2" text-anchor="end">high</text>
+<text x="453" y="51" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" fill="#446775" letter-spacing="1.5">PARSED RESPONSE</text>
+<text x="941" y="51" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#536776" text-anchor="end">Ollama / llama3</text>
+<path d="M453 68H942" fill="none" stroke="#bdd0d1"/>
+<text x="452" y="109" font-family="Georgia,serif" font-size="24" font-weight="400" fill="#1b3443" >Please confirm by noon whether you can</text>
+<text x="452" y="141" font-family="Georgia,serif" font-size="24" font-weight="400" fill="#1b3443" >attend the release review on</text>
+<text x="452" y="173" font-family="Georgia,serif" font-size="24" font-weight="400" fill="#1b3443" >2027-03-12.</text>
+<path d="M453 183H942" fill="none" stroke="#c4d3d5"/>
+<text x="454" y="209" font-family="Consolas,monospace" font-size="17" font-weight="400" fill="#536e7d" >category</text>
+<text x="659" y="209" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="650" fill="#1c4253" >meeting</text>
+<path d="M453 224H942" fill="none" stroke="#c4d3d5"/>
+<text x="454" y="250" font-family="Consolas,monospace" font-size="17" font-weight="400" fill="#536e7d" >priority</text>
+<text x="659" y="250" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="650" fill="#1c4253" >high</text>
+<path d="M453 265H942" fill="none" stroke="#c4d3d5"/>
+<text x="454" y="291" font-family="Consolas,monospace" font-size="17" font-weight="400" fill="#536e7d" >meeting_date</text>
+<text x="659" y="291" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="650" fill="#1c4253" >2027-03-12</text>
+</g>
+<g class="case case2">
+<rect x="26" y="219" width="372" height="43" rx="5" fill="#29495b"/>
+<rect x="26" y="221" width="3" height="39" rx="2" fill="#8bcebc"/>
+<text x="40" y="246" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="650" fill="#fffaf1" >Hosting invoice</text>
+<text x="382" y="246" font-family="Consolas,monospace" font-size="14" font-weight="500" fill="#c8ebe2" text-anchor="end">high</text>
+<text x="453" y="51" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" fill="#446775" letter-spacing="1.5">PARSED RESPONSE</text>
+<text x="941" y="51" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#536776" text-anchor="end">Ollama / llama3</text>
+<path d="M453 68H942" fill="none" stroke="#bdd0d1"/>
+<text x="452" y="109" font-family="Georgia,serif" font-size="24" font-weight="400" fill="#1b3443" >Monthly hosting invoice due by</text>
+<text x="452" y="141" font-family="Georgia,serif" font-size="24" font-weight="400" fill="#1b3443" >2027-03-15.</text>
+<path d="M453 183H942" fill="none" stroke="#c4d3d5"/>
+<text x="454" y="209" font-family="Consolas,monospace" font-size="17" font-weight="400" fill="#536e7d" >category</text>
+<text x="659" y="209" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="650" fill="#1c4253" >invoice</text>
+<path d="M453 224H942" fill="none" stroke="#c4d3d5"/>
+<text x="454" y="250" font-family="Consolas,monospace" font-size="17" font-weight="400" fill="#536e7d" >priority</text>
+<text x="659" y="250" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="650" fill="#1c4253" >high</text>
+<path d="M453 265H942" fill="none" stroke="#c4d3d5"/>
+<text x="454" y="291" font-family="Consolas,monospace" font-size="17" font-weight="400" fill="#536e7d" >meeting_date</text>
+<text x="659" y="291" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="650" fill="#1c4253" >null</text>
+</g>
+<g class="case case3">
+<rect x="26" y="274" width="372" height="43" rx="5" fill="#29495b"/>
+<rect x="26" y="276" width="3" height="39" rx="2" fill="#8bcebc"/>
+<text x="40" y="301" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="650" fill="#fffaf1" >Product newsletter</text>
+<text x="382" y="301" font-family="Consolas,monospace" font-size="14" font-weight="500" fill="#c8ebe2" text-anchor="end">low</text>
+<text x="453" y="51" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" fill="#446775" letter-spacing="1.5">PARSED RESPONSE</text>
+<text x="941" y="51" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#536776" text-anchor="end">Ollama / llama3</text>
+<path d="M453 68H942" fill="none" stroke="#bdd0d1"/>
+<text x="452" y="109" font-family="Georgia,serif" font-size="24" font-weight="400" fill="#1b3443" >Here is our monthly newsletter with</text>
+<text x="452" y="141" font-family="Georgia,serif" font-size="24" font-weight="400" fill="#1b3443" >product highlights. No action is</text>
+<text x="452" y="173" font-family="Georgia,serif" font-size="24" font-weight="400" fill="#1b3443" >required.</text>
+<path d="M453 183H942" fill="none" stroke="#c4d3d5"/>
+<text x="454" y="209" font-family="Consolas,monospace" font-size="17" font-weight="400" fill="#536e7d" >category</text>
+<text x="659" y="209" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="650" fill="#1c4253" >newsletter</text>
+<path d="M453 224H942" fill="none" stroke="#c4d3d5"/>
+<text x="454" y="250" font-family="Consolas,monospace" font-size="17" font-weight="400" fill="#536e7d" >priority</text>
+<text x="659" y="250" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="650" fill="#1c4253" >low</text>
+<path d="M453 265H942" fill="none" stroke="#c4d3d5"/>
+<text x="454" y="291" font-family="Consolas,monospace" font-size="17" font-weight="400" fill="#536e7d" >meeting_date</text>
+<text x="659" y="291" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="650" fill="#1c4253" >null</text>
+</g>
+</svg>

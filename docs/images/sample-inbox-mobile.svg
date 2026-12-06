@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="332" viewBox="0 0 400 332" role="img" aria-labelledby="t d"><title id="t">Four local email classifications</title><desc id="d">Four fictional emails cycle through their actual llama3 outputs. All fields and messages are also available in the README.</desc><style>.case{opacity:0}.case0{opacity:1}@keyframes pick0{0%{opacity:1}25%{opacity:0}50%{opacity:0}75%{opacity:0}100%{opacity:1}}.case0{animation:pick0 24s step-end infinite}@keyframes pick1{0%{opacity:0}25%{opacity:1}50%{opacity:0}75%{opacity:0}100%{opacity:0}}.case1{animation:pick1 24s step-end infinite}@keyframes pick2{0%{opacity:0}25%{opacity:0}50%{opacity:1}75%{opacity:0}100%{opacity:0}}.case2{animation:pick2 24s step-end infinite}@keyframes pick3{0%{opacity:0}25%{opacity:0}50%{opacity:0}75%{opacity:1}100%{opacity:0}}.case3{animation:pick3 24s step-end infinite}@media(prefers-reduced-motion:reduce){.case{animation:none}}</style>
+<rect x="0" y="0" width="400" height="332" rx="12" fill="#18283a"/>
+<g class="case case0">
+<text x="16" y="26" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="650" fill="#a3ccd1" letter-spacing="1.1">LOCAL MODEL RUN  /  LLAMA3</text>
+<text x="16" y="69" font-family="Georgia,serif" font-size="30" font-weight="400" fill="#f5f2e4" >Checkout incident</text>
+<rect x="8" y="91" width="384" height="233" rx="6" fill="#edf3f3"/>
+<text x="22" y="115" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#4d6a73" letter-spacing="1.2">PARSED RESPONSE</text>
+<text x="22" y="151" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="550" fill="#192e3b" >Error on checkout for every</text>
+<text x="22" y="175" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="550" fill="#192e3b" >customer</text>
+<path d="M22 216H376" fill="none" stroke="#bfced1"/>
+<text x="22" y="244" font-family="Consolas,monospace" font-size="15" font-weight="400" fill="#586b77" >category</text>
+<text x="181" y="244" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="650" fill="#203d4a" >support</text>
+<text x="22" y="273" font-family="Consolas,monospace" font-size="15" font-weight="400" fill="#586b77" >priority</text>
+<text x="181" y="273" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="650" fill="#203d4a" >high</text>
+<text x="22" y="302" font-family="Consolas,monospace" font-size="15" font-weight="400" fill="#586b77" >meeting_date</text>
+<text x="181" y="302" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="650" fill="#203d4a" >null</text>
+</g>
+<g class="case case1">
+<text x="16" y="26" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="650" fill="#a3ccd1" letter-spacing="1.1">LOCAL MODEL RUN  /  LLAMA3</text>
+<text x="16" y="69" font-family="Georgia,serif" font-size="30" font-weight="400" fill="#f5f2e4" >Release review</text>
+<rect x="8" y="91" width="384" height="233" rx="6" fill="#edf3f3"/>
+<text x="22" y="115" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#4d6a73" letter-spacing="1.2">PARSED RESPONSE</text>
+<text x="22" y="151" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="550" fill="#192e3b" >Please confirm by noon whether you</text>
+<text x="22" y="175" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="550" fill="#192e3b" >can attend the release review on</text>
+<text x="22" y="199" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="550" fill="#192e3b" >2027-03-12.</text>
+<path d="M22 216H376" fill="none" stroke="#bfced1"/>
+<text x="22" y="244" font-family="Consolas,monospace" font-size="15" font-weight="400" fill="#586b77" >category</text>
+<text x="181" y="244" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="650" fill="#203d4a" >meeting</text>
+<text x="22" y="273" font-family="Consolas,monospace" font-size="15" font-weight="400" fill="#586b77" >priority</text>
+<text x="181" y="273" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="650" fill="#203d4a" >high</text>
+<text x="22" y="302" font-family="Consolas,monospace" font-size="15" font-weight="400" fill="#586b77" >meeting_date</text>
+<text x="181" y="302" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="650" fill="#203d4a" >2027-03-12</text>
+</g>
+<g class="case case2">
+<text x="16" y="26" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="650" fill="#a3ccd1" letter-spacing="1.1">LOCAL MODEL RUN  /  LLAMA3</text>
+<text x="16" y="69" font-family="Georgia,serif" font-size="30" font-weight="400" fill="#f5f2e4" >Hosting invoice</text>
+<rect x="8" y="91" width="384" height="233" rx="6" fill="#edf3f3"/>
+<text x="22" y="115" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#4d6a73" letter-spacing="1.2">PARSED RESPONSE</text>
+<text x="22" y="151" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="550" fill="#192e3b" >Monthly hosting invoice due by</text>
+<text x="22" y="175" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="550" fill="#192e3b" >2027-03-15.</text>
+<path d="M22 216H376" fill="none" stroke="#bfced1"/>
+<text x="22" y="244" font-family="Consolas,monospace" font-size="15" font-weight="400" fill="#586b77" >category</text>
+<text x="181" y="244" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="650" fill="#203d4a" >invoice</text>
+<text x="22" y="273" font-family="Consolas,monospace" font-size="15" font-weight="400" fill="#586b77" >priority</text>
+<text x="181" y="273" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="650" fill="#203d4a" >high</text>
+<text x="22" y="302" font-family="Consolas,monospace" font-size="15" font-weight="400" fill="#586b77" >meeting_date</text>
+<text x="181" y="302" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="650" fill="#203d4a" >null</text>
+</g>
+<g class="case case3">
+<text x="16" y="26" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="650" fill="#a3ccd1" letter-spacing="1.1">LOCAL MODEL RUN  /  LLAMA3</text>
+<text x="16" y="69" font-family="Georgia,serif" font-size="30" font-weight="400" fill="#f5f2e4" >Product newsletter</text>
+<rect x="8" y="91" width="384" height="233" rx="6" fill="#edf3f3"/>
+<text x="22" y="115" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#4d6a73" letter-spacing="1.2">PARSED RESPONSE</text>
+<text x="22" y="151" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="550" fill="#192e3b" >Here is our monthly newsletter</text>
+<text x="22" y="175" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="550" fill="#192e3b" >with product highlights. No action</text>
+<text x="22" y="199" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="550" fill="#192e3b" >is required.</text>
+<path d="M22 216H376" fill="none" stroke="#bfced1"/>
+<text x="22" y="244" font-family="Consolas,monospace" font-size="15" font-weight="400" fill="#586b77" >category</text>
+<text x="181" y="244" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="650" fill="#203d4a" >newsletter</text>
+<text x="22" y="273" font-family="Consolas,monospace" font-size="15" font-weight="400" fill="#586b77" >priority</text>
+<text x="181" y="273" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="650" fill="#203d4a" >low</text>
+<text x="22" y="302" font-family="Consolas,monospace" font-size="15" font-weight="400" fill="#586b77" >meeting_date</text>
+<text x="181" y="302" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="650" fill="#203d4a" >null</text>
+</g>
+</svg>

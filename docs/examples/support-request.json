@@ -1,0 +1,13 @@
+{
+  "model": "llama3",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Return ONLY valid JSON:\nOutput Format:\n{\n\"important\": true or false,\n\"priority\":\"high\",\"medium\" or \"low\",\n\"category\":\"meeting\",\"support\",\"invoice\", or \"other\",\n\"summary\": \"short summary\",\n\"action_items\":[tasks],\n\"meeting_date\": \"YYYY-MM-DD or null\"\n}\nRules:\n- important: requires action or response\n- Keep summary short\n- Return empty array if no action items\n- Return null if no meeting date\nEmail:\nCheckout is returning an error for every customer. Please investigate and update support immediately."
+    }
+  ],
+  "stream": false,
+  "options": {
+    "num_predict": 1024
+  }
+}
