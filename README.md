@@ -1,102 +1,53 @@
-<p align="center"><img src="docs/images/intelligence.gif" alt="Animated flow from email through AI to Notion" width="100%"></p>
+# AI Email Intelligence System
 
-<h1 align="center">AI Email Intelligence System</h1>
-<p align="center"><strong>Turn inbox noise into structured, actionable context.</strong></p>
-<p align="center">An n8n workflow that processes Gmail snippets with a locally hosted language model and saves structured results to Notion.</p>
-<p align="center"><a href="#quick-start">Quick start</a> · <a href="#architecture">Architecture</a> · <a href="#limitations">Limitations</a> · <a href="docs/SETUP.md">Setup guide</a></p>
+This n8n workflow turns a Gmail message preview into a categorized Notion entry. Ollama runs `llama3` locally to propose a summary, priority and category. n8n checks those fields before writing the result to the database.
 
-<p align="center"><img src="https://img.shields.io/badge/Automation-n8n-EA4B71?logo=n8n&amp;logoColor=white" alt="n8n"> <img src="https://img.shields.io/badge/Local%20LLM-Ollama%20%2B%20llama3-111111" alt="Ollama and llama3"> <img src="https://img.shields.io/badge/Input-Gmail-D14836?logo=gmail&amp;logoColor=white" alt="Gmail"> <img src="https://img.shields.io/badge/Output-Notion-111111?logo=notion&amp;logoColor=white" alt="Notion"> <img src="https://img.shields.io/badge/License-MIT-4b9b7a" alt="MIT license"></p>
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/images/email-to-record-compact.svg">
+  <img src="docs/images/email-to-record.svg" width="100%" alt="Example. A Gmail request to confirm a review on 12 March 2027 becomes a Notion meeting entry with medium priority and a short summary.">
+</picture>
 
-## The idea
+[Workflow JSON](workflow/ai-email-intelligence-system.json) · [Run it](#run-the-workflow) · [Setup guide](docs/SETUP.md) · [Troubleshooting](docs/TROUBLESHOOTING.md)
 
-An inbox is a stream of unstructured information. This project turns each new email preview into a short summary and a set of fields that can be reviewed in a Notion database. The model runs through Ollama locally; Gmail and Notion remain external services that handle the input and saved results.
+## From one email to one record
 
-| Intake | Interpret | Organize |
+Suppose Gmail receives **“Can you confirm the 12 Mar 2027 review?”** The trigger polls every minute and passes the message’s **snippet** to Ollama. The following is an illustrative result. Short previews can omit context, and the model’s classification can vary.
+
+| Notion property | Example value | How the workflow fills it |
 | --- | --- | --- |
-| Poll Gmail for new messages. | Ask `llama3` for structured JSON and validate key fields. | Create a Notion database page with the result. |
+| Name | `n8n Data` | Fixed page title for every record. |
+| Category | `meeting` | The prompt requests `meeting`, `support`, `invoice` or `other`. |
+| Priority | `medium` | The prompt requests `high`, `medium` or `low`. |
+| Summary | Confirm review attendance. | Short summary from the model. |
+| Meeting Date | 2027-03-12 | Uses the extracted date, or the processing timestamp when the date is absent. The Notion nodes specify `Asia/Kolkata`. |
 
-## Architecture
+The prompt also requests `important` and `action_items`. These stay in the model output. Only the four mapped properties and the title above are written to Notion. Email arrives through Gmail, inference runs on the Ollama host, and the mapped result goes to Notion.
 
-```mermaid
-flowchart LR
-    A[Gmail trigger<br/>email snippet] --> B[Ollama / llama3<br/>classify and summarize]
-    B --> C[Parse JSON]
-    C --> D{Required fields<br/>present?}
-    D -->|Yes| E[(Notion database)]
-    D -->|No| F[Ollama repair pass]
-    F --> G[Clean, parse and validate]
-    G -->|Valid| E
-    G -->|Invalid| H[Not saved]
-```
+## Inside the workflow
 
-The first validation checks for `summary`, `category`, and `priority`. If those fields are absent, the workflow asks the model to repair its previous output and validates again. Parsing errors can stop execution before the retry path; see [limitations](#limitations).
+[![n8n canvas showing Gmail, the first Ollama request, parsing, validation, the main Notion write, and the lower retry branch](docs/images/workflow-overview.png)](docs/images/workflow-overview.png)
 
-### Example model output
+**Main path.** The Gmail Trigger supplies the snippet. An HTTP Request node posts it to Ollama’s `/api/chat` endpoint. The next node extracts a JSON object from the reply. The validation node checks that `summary`, `category` and `priority` exist, then routes passing items to Notion. It does not check whether the category or priority matches the allowed values in the prompt.
 
-```json
-{
-  "important": true,
-  "priority": "high",
-  "category": "meeting",
-  "summary": "Project sync moved to Friday; please confirm attendance.",
-  "action_items": ["Confirm attendance", "Share agenda"],
-  "meeting_date": "2026-11-20"
-}
-```
-
-The workflow saves **category, priority, summary and meeting date** to Notion. `important` and `action_items` are requested and parsed but are not currently stored. When no meeting date is returned, the Notion mapping uses the current timestamp.
-
-## Quick start
-
-**Prerequisites:** [n8n](https://n8n.io/), [Ollama](https://ollama.com/) with `llama3`, Gmail OAuth credentials, and a Notion database shared with an internal integration.
-
-1. **Prepare the model:** `ollama pull llama3` and make sure the Ollama server is running.
-2. **Run n8n:** start your n8n instance and open its editor. The [setup guide](docs/SETUP.md) includes a Docker example.
-3. **Import:** choose [`workflow/ai-email-intelligence-system.json`](workflow/ai-email-intelligence-system.json) using n8n's import-from-file option.
-4. **Connect:** add Gmail OAuth and Notion credentials, then select your database in **both** Notion nodes. Create the properties described in the [database guide](docs/NOTION_DATABASE.md).
-5. **Check networking:** the Ollama nodes use `http://host.docker.internal:11434/api/chat`. For n8n outside Docker, change both to `http://localhost:11434/api/chat`. Linux Docker users may need the host gateway configuration in the [setup guide](docs/SETUP.md).
-6. **Test and activate:** execute the workflow, send a test email, inspect the run and confirm the Notion page. Activate the workflow after a successful test.
-
-The exported workflow excludes credentials. Configure your own connections and never commit secrets.
+**Repair path.** When a parsed object is missing a required field, a second Ollama call receives the first model reply. The next two nodes expect different data. **Clear 2nd Ollama Output** emits `parsed` and `snippet`, while **Parse Data Summarizer2** still reads `message.content`. That handoff can stop the run before the second validation and Notion write.
 
 <details>
-<summary><strong>Notion database properties</strong></summary>
+<summary><strong>Other failure cases</strong></summary>
 
-| Property | Type |
-| --- | --- |
-| Name | Title |
-| Category | Select |
-| Priority | Select |
-| Summary | Text |
-| Meeting Date | Date |
+- The first Ollama request interpolates the snippet into a JSON string. Quotes or line breaks in the snippet can make the request invalid.
+- An unparseable model reply can stop execution before either validation node sees it. The final validation’s false output has no connected save step.
 
-See [Notion database setup](docs/NOTION_DATABASE.md) for details.
 </details>
 
-## Configuration at a glance
+## Run the workflow
 
-| Setting | Default | Where to change it |
-| --- | --- | --- |
-| Poll interval | Every minute | Gmail Trigger |
-| Model | `llama3` | Both Ollama nodes |
-| Ollama endpoint | `host.docker.internal:11434/api/chat` | Both Ollama nodes |
-| Prediction limit | `1024` tokens | Ollama request options |
-| Date timezone | `Asia/Kolkata` | Notion nodes |
+You need a running n8n instance, Ollama, Gmail OAuth credentials and a Notion integration with access to your target database.
 
-## Limitations
+1. Start Ollama and run `ollama pull llama3`. Make sure n8n can reach the host. Both request nodes default to `http://host.docker.internal:11434/api/chat`. If n8n and Ollama run directly on the same machine, set both to `http://localhost:11434/api/chat`.
+2. Download the [workflow JSON](workflow/ai-email-intelligence-system.json) and import it into n8n using **Import from File**. The export is inactive and contains a placeholder Notion data source ID.
+3. Attach Gmail OAuth to the trigger. Create the [Notion database properties](docs/NOTION_DATABASE.md), share the database with your integration, and select your credential and database in **both** Notion nodes.
+4. Start a manual test and send a short message with an explicit meeting date. Inspect the Gmail snippet, the parsed result and the new Notion page. Activate the workflow after confirming the main path works with your accounts.
 
-- The model receives Gmail's **snippet**, not the full email body. Classification may miss context.
-- The repair pass receives the first model response, not the original message. Invalid JSON can throw during parsing before validation can route to repair; a failed second validation is not saved.
-- Notion pages use the fixed title `n8n Data`; `important` and `action_items` are not stored. A missing meeting date defaults to the current time.
-- The first request uses string interpolation for its JSON body; quotes or line breaks in a snippet can break the request.
-- Running inference locally does not make the whole pipeline offline: messages originate in Gmail and processed results are sent to Notion.
+The [setup guide](docs/SETUP.md) covers Docker networking and account setup. For changes to the workflow, see [contributing](CONTRIBUTING.md) and the [MIT license](LICENSE).
 
-## Explore the project
-
-- [Setup guide](docs/SETUP.md) — credentials, Docker networking and a test run
-- [Architecture](docs/ARCHITECTURE.md) — node-by-node data flow and hardening ideas
-- [Notion database](docs/NOTION_DATABASE.md) — property configuration
-- [Troubleshooting](docs/TROUBLESHOOTING.md) — common integration and parsing issues
-- [Workflow JSON](workflow/ai-email-intelligence-system.json) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
-
-<p align="center">Built by <a href="https://github.com/lolsico9t5">Benjamin Franklin A</a> · <a href="https://github.com/lolsico9t5/ai-email-intelligence-n8n/issues">Report an issue</a></p>
+Built by [Benjamin Franklin A](https://github.com/lolsico9t5).
