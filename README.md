@@ -5,11 +5,13 @@ When a customer reports a checkout failure, this workflow turns the Gmail previe
 [Inspect four messages](#message-casebook) · [Replay a classification](#replay-the-support-case) · [Set up the workflow](#run-the-workflow) · [Download the n8n export](https://raw.githubusercontent.com/lolsico9t5/ai-email-intelligence-n8n/main/workflow/ai-email-intelligence-system.json)
 
 <picture>
+  <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="docs/images/sample-inbox-still-mobile.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/sample-inbox-still.webp">
   <source media="(max-width: 600px)" srcset="docs/images/sample-inbox-mobile.svg">
   <img src="docs/images/sample-inbox.svg" width="100%" alt="Four fictional messages and their recorded llama3 classifications. The same messages and complete responses appear in the casebook below.">
 </picture>
 
-*Recorded model outputs from four fictional snippets. The preview cycles between cases and holds the support example when reduced motion is enabled.*
+*Follow the envelope from each sample message to its recorded model output. With reduced motion enabled, the preview stays on the checkout incident.*
 
 ## Message casebook
 
