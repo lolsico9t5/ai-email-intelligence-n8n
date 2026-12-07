@@ -98,7 +98,7 @@ Open **Create a database page** and **Create a database page1**:
 
 ## 8. Activate
 
-Toggle **Active** in the top-right corner. n8n now polls Gmail continuously.
+Choose **Publish** in the editor. Older n8n versions use the **Active** toggle. The Gmail trigger now checks for new mail every minute.
 
 ## 🔐 Security notes
 

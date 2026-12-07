@@ -1,32 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#4C1D95"/>
-      <stop offset="0.55" stop-color="#DB2777"/>
-      <stop offset="1" stop-color="#F59E0B"/>
-    </linearGradient>
-  </defs>
-  <rect width="1200" height="320" rx="28" fill="url(#bg)"/>
-  <circle cx="1080" cy="50" r="130" fill="#ffffff" opacity="0.07"/>
-  <circle cx="120" cy="300" r="110" fill="#ffffff" opacity="0.07"/>
-  <!-- envelope icon -->
-  <g transform="translate(70,88)">
-    <rect width="120" height="88" rx="14" fill="#ffffff"/>
-    <path d="M8 14 L60 56 L112 14" fill="none" stroke="#DB2777" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="112" cy="8" r="20" fill="#22C55E" stroke="#ffffff" stroke-width="5"/>
-    <path d="M103 8 l6 6 l11 -12" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-  </g>
-  <text x="230" y="130" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="58" font-weight="700" fill="#ffffff">AI Email Intelligence System</text>
-  <text x="232" y="178" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" fill="#ffffff" opacity="0.92">Local LLM triage for your inbox, automated with n8n</text>
-  <!-- chips -->
-  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#ffffff">
-    <rect x="232" y="214" width="150" height="46" rx="23" fill="#ffffff" opacity="0.2"/>
-    <text x="307" y="245" text-anchor="middle">Gmail</text>
-    <text x="402" y="246" font-size="26">→</text>
-    <rect x="440" y="214" width="190" height="46" rx="23" fill="#ffffff" opacity="0.2"/>
-    <text x="535" y="245" text-anchor="middle">Ollama · llama3</text>
-    <text x="650" y="246" font-size="26">→</text>
-    <rect x="688" y="214" width="150" height="46" rx="23" fill="#ffffff" opacity="0.2"/>
-    <text x="763" y="245" text-anchor="middle">Notion</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="290" viewBox="0 0 960 290" role="img" aria-labelledby="title desc">
+<title id="title">From a checkout report to a Notion row</title>
+<desc id="desc">A fictional Gmail snippet reports checkout errors for every customer. Local Llama 3 classified it as high priority and support. The workflow maps the summary and labels to Notion.</desc>
+<defs>
+  <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+    <circle cx="1" cy="1" r=".8" fill="#8db0a0" opacity=".32"/>
+  </pattern>
+  <pattern id="stripes" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+    <rect width="5" height="14" fill="#713b30"/>
+  </pattern>
+  <style>
+    text { font-family: 'Segoe UI', Arial, sans-serif; fill: #253c34 }
+    .label { font-size: 13px; font-weight: 700; letter-spacing: 1.6px }
+    .body { font-family: Georgia, 'Times New Roman', serif; font-size: 25px }
+    .mono { font-family: Consolas, 'Courier New', monospace; font-size: 15px; fill: #476359 }
+    .value { font-size: 16px; font-weight: 650 }
+    .via { fill: #faf3d9; font-size: 14px; font-weight: 600; text-anchor: middle }
+    .high { fill: #743321; font-size: 16px; font-weight: 700 }
+  </style>
+</defs>
+<rect x=".5" y=".5" width="959" height="289" rx="14" fill="#173731" stroke="#37594b"/>
+<rect width="960" height="290" rx="14" fill="url(#grid)"/>
+<g transform="translate(44 33)">
+  <path d="M3 109 145 9q9-6 19 0l142 100v99H3Z" fill="#aa5b46" stroke="#643f34" stroke-width="2"/>
+  <path d="M13 18h281v170H13z" transform="rotate(-3 154 100)" fill="#d2cab1"/>
+  <rect x="15" y="16" width="280" height="185" rx="3" fill="#fff7df"/>
+  <path d="M35 43h18v13H35zm1 1 8 6 8-6" stroke="#3b5b4d" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+  <text x="65" y="54" class="label">GMAIL PREVIEW</text>
+  <path d="M35 67h237" stroke="#c6c4ab"/>
+  <text x="34" y="96" class="body">Checkout is returning</text>
+  <text x="34" y="124" class="body">an error for every</text>
+  <text x="34" y="152" class="body">customer.</text>
+  <path d="m3 159 114 29h77l112-29v51H3Z" fill="#e99d76" stroke="#b26b51" stroke-width="1.5"/>
+  <path d="m3 209 98-36q8-3 19 0l24 8q10 3 22 0l24-8q11-3 20 0l96 36Z" fill="#f3b28a" stroke="#c78261" stroke-width="1.4"/>
+  <path d="M6 205h297v4H6z" fill="url(#stripes)"/>
+</g>
+<path d="M350 145h85m52 0h123m-7-5 7 5-7 5" fill="none" stroke="#bed2ad" stroke-width="1.7" stroke-linecap="round"/>
+  <circle cx="351" cy="145" r="3.5" fill="#c7d6ab"/><g transform="translate(460 145)" stroke="#c2d7af" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <rect x="-18" y="-18" width="36" height="36" rx="6" fill="#244840" stroke-width="1.5"/>
+  <rect x="-10" y="-10" width="20" height="20" rx="3" stroke-width="1.3"/>
+  <path d="m-6 1 3-4 4 7 5-6M-8-22v4m8-4v4m8-4v4M-8 18v4m8-4v4m8-4v4m-30-30h4m-4 8h4m-4 8h4m36-16h4m-4 8h4m-4 8h4"/>
+</g><text x="460" y="197" class="via">Ollama · Llama 3</text>
+<g transform="translate(611 36)">
+  <rect x="4" y="5" width="302" height="218" rx="4" fill="#0f2926"/>
+  <rect width="302" height="218" rx="4" fill="#f8f3dd"/>
+  <rect width="7" height="218" rx="2" fill="#bad3ac"/>
+  <g transform="translate(26 26)" fill="none" stroke="#385c49" stroke-width="1.6" stroke-linecap="round"><rect width="14" height="16" rx="2"/><path d="M3.5 5h7m-7 3.5h7m-7 3.5h4"/></g>
+  <text x="51" y="39" class="label">NOTION ROW</text>
+  <path d="M26 54h252" stroke="#b7bda5"/>
+  <text x="26" y="89" class="body">Error on checkout for</text>
+  <text x="26" y="120" class="body">every customer</text>
+  <path d="M26 139h252m-252 37h252" stroke="#c3c6b1"/>
+  <text x="26" y="163" class="mono">Category</text>
+  <text x="200" y="163" class="value">support</text>
+  <text x="26" y="202" class="mono">Priority</text>
+  <rect x="193" y="182" width="70" height="27" rx="4" fill="#f4d4b9"/>
+  <path d="m202 198 4-6 4 6m-4-6v10" fill="none" stroke="#803a25" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="217" y="201" class="high">high</text>
+</g>
 </svg>

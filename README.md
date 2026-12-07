@@ -1,28 +1,44 @@
 # AI Email Intelligence System
 
-When a customer reports a checkout failure, this workflow turns the Gmail preview into a short summary and a priority that a reviewer can filter in Notion. n8n polls Gmail every minute, sends the snippet to a local `llama3` model through Ollama, and checks three fields before writing the database page.
+n8n checks Gmail every minute, classifies each message preview with Llama 3 on your Ollama host, and adds a row to Notion. Filter by category and priority to find the customer waiting for a reply or the meeting that needs a decision.
 
-[Inspect four messages](#message-casebook) · [Replay a classification](#replay-the-support-case) · [Set up the workflow](#run-the-workflow) · [Download the n8n export](https://raw.githubusercontent.com/lolsico9t5/ai-email-intelligence-n8n/main/workflow/ai-email-intelligence-system.json)
+**[Try one email locally](#replay-the-support-case)** · **[Connect your inbox](#run-the-workflow)** · [Inspect four examples](#message-casebook)
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="docs/images/sample-inbox-still-mobile.webp">
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/sample-inbox-still.webp">
-  <source media="(max-width: 600px)" srcset="docs/images/sample-inbox-mobile.svg">
-  <img src="docs/images/sample-inbox.svg" width="100%" alt="Four fictional messages and their recorded llama3 classifications. The same messages and complete responses appear in the casebook below.">
+  <source media="(max-width: 600px)" srcset="docs/images/checkout-mobile.svg">
+  <img src="docs/images/banner.svg" width="100%" alt="A sample Gmail preview says checkout is returning an error for every customer. The recorded classification yields a Notion mapping with priority high, category support and the summary Error on checkout for every customer.">
 </picture>
 
-*Follow the envelope from each sample message to its recorded model output. With reduced motion enabled, the preview stays on the checkout incident.*
+The checkout example uses a fictional email and a recorded local model reply. The Notion card shows how the export maps that reply. Every page is titled **n8n Data**. Put **Summary** beside the title so you can tell rows apart.
+
+## Replay the support case
+
+Try the classification with Ollama alone. Start Ollama, then run these commands from the repository root. The request file includes the exact prompt, settings and checkout snippet used by the workflow.
+
+```sh
+ollama pull llama3
+curl --fail --silent --show-error http://localhost:11434/api/chat -H "Content-Type: application/json" --data-binary "@docs/examples/support-request.json"
+```
+
+In Windows PowerShell, use `curl.exe` for the second command. Open `message.content` in the response and look for `category`, `priority` and `summary`. In two local runs, both replies said `support` and `high`. One proposed an investigation task and the other returned an empty list. Read the sender’s request before deciding what to do. [Inspect the replay input](docs/examples/support-request.json).
+
+## Run the workflow
+
+1. **Prepare the services.** Run n8n and Ollama, pull `llama3`, and create a Notion database with **Name**, **Category**, **Priority**, **Summary** and **Meeting Date**. [Database property types and permissions](docs/NOTION_DATABASE.md).
+2. **Import the workflow.** Open the [workflow JSON](workflow/ai-email-intelligence-system.json), download the raw file, then choose **Import from File** in n8n. The export starts inactive.
+3. **Connect the nodes.** Attach Gmail OAuth to **Gmail Trigger**. Both Ollama nodes use `http://host.docker.internal:11434/api/chat` for Docker Desktop. For n8n and Ollama running directly on the same host, use `http://localhost:11434/api/chat`. In **both** Notion nodes, select your credential and replace the placeholder data source with your shared database. [Full setup and Linux Docker instructions](docs/SETUP.md).
+4. **Verify a row.** Start a manual test and send a fresh message with an explicit meeting date. Compare the Gmail `snippet` and parsed response in the execution view with the new **n8n Data** page. Once they match, choose **Publish** to process incoming mail. Older n8n versions use an **Active** toggle.
 
 ## Message casebook
 
-Choose a message to inspect its input, the parsed model response, and what the Notion mapping would do. These samples came from the exported Ollama prompt run locally. Gmail and Notion were outside this test.
+Open a message to see the original snippet, the recorded fields and what a reviewer can do with them. These four examples exercised Ollama locally. The Notion outcomes follow the export’s field mappings.
 
 <details>
 <summary><strong>Checkout incident</strong> · high priority · support</summary>
 
 > Checkout is returning an error for every customer. Please investigate and update support immediately.
 
-The presence check passes. The Notion mapping would write the summary, `support`, `high` and the processing timestamp. The proposed action item stays in the execution data.
+A support lead can find this row by filtering **Category** to `support` and **Priority** to `high`. The suggested task stays in the execution data.
 
 ```json
 {
@@ -42,11 +58,11 @@ The presence check passes. The Notion mapping would write the summary, `support`
 </details>
 
 <details>
-<summary><strong>Release review</strong> · explicit meeting date</summary>
+<summary><strong>Release review</strong> · meeting on 12 March 2027</summary>
 
 > Please confirm by noon whether you can attend the release review on 2027-03-12.
 
-The date survives as `2027-03-12` in the parsed result and supplies **Meeting Date**. A reviewer could find this row in a meeting view. The model returned an empty action list even though the sender asked for confirmation.
+The explicit date fills **Meeting Date**. The sender asks for confirmation, but the recorded action list is empty. Check the original email before scheduling.
 
 ```json
 {
@@ -62,11 +78,11 @@ The date survives as `2027-03-12` in the parsed result and supplies **Meeting Da
 </details>
 
 <details>
-<summary><strong>Hosting invoice</strong> · payment deadline · empty meeting date</summary>
+<summary><strong>Hosting invoice</strong> · a payment deadline in the summary</summary>
 
 > Attached is the monthly hosting invoice. Please arrange payment by 2027-03-15.
 
-The model included the payment deadline in its summary and left `meeting_date` empty. The Notion node would use the processing timestamp for **Meeting Date**. The invoice deadline remains in the summary.
+The payment deadline survives in **Summary**. Because `meeting_date` is null, **Meeting Date** would show the processing time. Filter calendars to `Category = meeting` to keep invoices out.
 
 ```json
 {
@@ -82,11 +98,11 @@ The model included the payment deadline in its summary and left `meeting_date` e
 </details>
 
 <details>
-<summary><strong>Product newsletter</strong> · unexpected category · passes the check</summary>
+<summary><strong>Product newsletter</strong> · an unexpected category passes validation</summary>
 
 > Here is our monthly newsletter with product highlights. No action is required.
 
-The prompt asks for `meeting`, `support`, `invoice` or `other`. The model returned `newsletter`. Because `summary`, `category` and `priority` all exist, this result passes the workflow’s presence check.
+The prompt offers `meeting`, `support`, `invoice` and `other`. Llama 3 returned `newsletter`. All three required fields exist, so this result passes. Grouping by **Category** makes unexpected labels easy to spot.
 
 ```json
 {
@@ -101,46 +117,33 @@ The prompt asks for `meeting`, `support`, `invoice` or `other`. The model return
 
 </details>
 
-## Replay the support case
-
-With Ollama running locally and `llama3` installed, run this command from the repository root. The [request file](docs/examples/support-request.json) contains the exported node’s prompt and settings with the fictional checkout snippet already filled in.
-
-```sh
-curl -sS http://localhost:11434/api/chat -H "Content-Type: application/json" --data-binary "@docs/examples/support-request.json"
-```
-
-In Windows PowerShell, use `curl.exe` for the same command. Read `message.content` in the response and compare it with the **Checkout incident** example. Wording and classifications can vary between runs. This step exercises local inference without Gmail or Notion credentials.
-
-## From model output to a Notion row
-
-The main path creates a page titled **n8n Data**. It maps `category`, `priority`, `summary` and `meeting_date` to Notion. Missing dates default to processing time. The model also returns `important` and `action_items`, which stay in the execution data.
-
-| To find… | Configure the database view |
-| --- | --- |
-| Urgent customer issues | Filter **Category** to `support` and **Priority** to `high`. Put **Summary** beside the fixed title to distinguish rows. |
-| Meeting requests | Filter **Category** to `meeting` and sort by **Meeting Date**. Check the original email if the date matters for scheduling. |
-| Inconsistent labels | Group by **Category**. Unexpected groups, such as `newsletter` in the recorded run, stand out. |
-
 <details>
-<summary><strong>Explore the n8n canvas and retry behavior</strong></summary>
+<summary>Watch the four classifications side by side with their messages</summary>
 
-[![Actual n8n canvas with the main Notion write above and the Ollama retry branch below.](docs/images/workflow-overview.png)](docs/images/workflow-overview.png)
-
-The main branch extracts a JSON object and checks for `summary`, `category` and `priority`. If a parsed result lacks a required field, the retry branch sends the previous model reply back to Ollama. In the current export, **Clear 2nd Ollama Output** emits `parsed` and `snippet`, while **Parse Data Summarizer2** reads `message.content`. That handoff can stop the retry before the second Notion write.
-
-An invalid model reply can also fail during parsing before validation. Quotes or line breaks in a snippet can break the first request’s string-interpolated JSON body. See the [workflow export](workflow/ai-email-intelligence-system.json) and [troubleshooting guide](docs/TROUBLESHOOTING.md).
+<picture>
+  <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="docs/images/sample-inbox-still-mobile.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/sample-inbox-still.webp">
+  <source media="(max-width: 600px)" srcset="docs/images/sample-inbox-mobile.svg">
+  <img src="docs/images/sample-inbox.svg" width="100%" alt="The four casebook messages cycle through their recorded summaries, priorities, categories and meeting dates.">
+</picture>
 
 </details>
 
-## Run the workflow
+## From model output to a Notion row
 
-You need a running n8n instance, Ollama, Gmail OAuth credentials and a Notion integration with access to your target database.
+| What you see | How to interpret it |
+| --- | --- |
+| **Category** and **Priority** | Model-generated labels. The gate checks that they exist alongside a summary. Unexpected labels can pass. |
+| **Summary** | A short description based on the Gmail preview. Open the original email for the full conversation or an attachment. |
+| **Meeting Date** | The extracted meeting date when supplied. A null date becomes the processing timestamp, so a populated cell alone does not establish a meeting. |
+| `important` and `action_items` | Available in the n8n execution. The Notion nodes omit these fields. |
 
-1. Start Ollama and run `ollama pull llama3`. Make sure n8n can reach the host. Both request nodes default to `http://host.docker.internal:11434/api/chat`. If n8n and Ollama run directly on the same machine, set both to `http://localhost:11434/api/chat`.
-2. Save the [raw workflow JSON](https://raw.githubusercontent.com/lolsico9t5/ai-email-intelligence-n8n/main/workflow/ai-email-intelligence-system.json) and import it into n8n using **Import from File**. The export is inactive and contains a placeholder Notion data source ID.
-3. Attach Gmail OAuth to the trigger. Create the [Notion database properties](docs/NOTION_DATABASE.md), share the database with your integration, and select your credential and database in **both** Notion nodes.
-4. Start a manual test with a fresh message, such as the release-review message in the casebook. In the execution view, compare the Gmail `snippet` with `parsed.summary`, `parsed.category` and `parsed.priority`. Confirm that the **n8n Data** page appears in your database, then activate the workflow for new mail.
+## If a row is missing
 
-The [setup guide](docs/SETUP.md) covers Docker networking and account setup. If a row is missing, inspect the last node that ran and use the [troubleshooting guide](docs/TROUBLESHOOTING.md) to check the model connection, parser or Notion mapping. For changes to the workflow, see [contributing](CONTRIBUTING.md) and the [MIT license](LICENSE).
+Open the n8n execution and find the last node that ran. If the first Ollama request failed, check its host and whether quotes or line breaks in the snippet broke the request body. If the first parser failed, inspect the raw reply for malformed JSON.
 
-Built by [Benjamin Franklin A](https://github.com/lolsico9t5).
+An incomplete parsed result takes the lower retry path. Its cleanup node emits `parsed` and `snippet`, while the next parser expects `message.content`. That handoff can stop the retry before it writes to Notion. If a Notion node ran and failed, check the data source, integration access and property types. [Troubleshooting by symptom](docs/TROUBLESHOOTING.md) · [Node-by-node architecture](docs/ARCHITECTURE.md).
+
+[![n8n canvas showing the Gmail trigger, local classification, main Notion write and lower retry path.](docs/images/workflow-overview.png)](docs/images/workflow-overview.png)
+
+Built by [Benjamin Franklin A](https://github.com/lolsico9t5). [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE).

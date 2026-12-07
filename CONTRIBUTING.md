@@ -8,7 +8,7 @@ Thanks for your interest! 💜
 4. Open a pull request describing *what* and *why*.
 
 ## Ideas welcome
-See the roadmap in the [README](README.md#-known-limitations--roadmap).
+See the [suggested workflow improvements](docs/ARCHITECTURE.md#suggested-hardening).
 
 ## Before you commit a workflow export
 - No credential IDs or secrets
