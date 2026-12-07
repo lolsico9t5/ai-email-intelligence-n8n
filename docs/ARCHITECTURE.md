@@ -58,10 +58,10 @@ Timezone: `Asia/Kolkata`.
 Same prompt and model, but the body is built with an n8n expression (`"..." + $json.snippet`), which safely escapes special characters. Its input is the first model's raw reply, so it works as a **JSON repair** pass.
 
 ### 7. Clear 2nd Ollama Output (Set)
-Removes markdown code fences: `.replace(/```json|```/g, '')`.
+Extracts a JSON object into `parsed` and strips Markdown fences from the reply copied into `snippet`. Its output contains those two fields.
 
 ### 8. Parse Data Summarizer2 → 9. Ollama Validation1
-Same parsing and validation as the first lane. Only the `true` output is connected.
+The second parser still reads `message.content`. The cleanup step supplies `parsed` and `snippet`, so this handoff can stop the retry. If the result reaches the second validation, only its `true` output connects to a Notion write.
 
 ### 10. Create a database page1 (Notion)
 Identical mapping to node 5.
