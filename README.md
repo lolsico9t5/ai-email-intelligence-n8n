@@ -1,5 +1,7 @@
 # AI Email Intelligence System
-
+<p align="center">
+  <img src="docs/images/email-flow.svg" alt="Hand-drawn n8n workflow: Gmail Trigger to local llama3 through Ollama, validation, retry branch, and Notion" width="100%">
+</p>
 When a customer reports a checkout failure, this workflow turns the Gmail preview into a short summary and a priority that a reviewer can filter in Notion. n8n polls Gmail every minute, sends the snippet to a local `llama3` model through Ollama, and checks three fields before writing the database page.
 
 [Inspect four messages](#message-casebook) · [Replay a classification](#replay-the-support-case) · [Set up the workflow](#run-the-workflow) · [Download the n8n export](https://raw.githubusercontent.com/lolsico9t5/ai-email-intelligence-n8n/main/workflow/ai-email-intelligence-system.json)
