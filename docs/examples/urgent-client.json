@@ -1,0 +1,7 @@
+{
+  "from": "priya.nair@acmeclient.com",
+  "to": "support@yourdomain.com",
+  "subject": "URGENT: Production checkout webhook failing since 09:00 UTC",
+  "date": "2026-12-23T09:14:00Z",
+  "body": "Hi team, our payment confirmation webhooks have been returning 502 errors for the past 15 minutes and customer orders are stuck in pending state. Please escalate immediately and share an ETA."
+}
