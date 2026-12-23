@@ -1,7 +1,13 @@
 {
-  "from": "priya.nair@acmeclient.com",
-  "to": "support@yourdomain.com",
-  "subject": "URGENT: Production checkout webhook failing since 09:00 UTC",
-  "date": "2026-12-23T09:14:00Z",
-  "body": "Hi team, our payment confirmation webhooks have been returning 502 errors for the past 15 minutes and customer orders are stuck in pending state. Please escalate immediately and share an ETA."
+  "model": "llama3",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Return ONLY valid JSON:\nOutput Format:\n{\n\"important\": true or false,\n\"priority\":\"high\",\"medium\" or \"low\",\n\"category\":\"meeting\",\"support\",\"invoice\", or \"other\",\n\"summary\": \"short summary\",\n\"action_items\":[tasks],\n\"meeting_date\": \"YYYY-MM-DD or null\"\n}\nRules:\n- important: requires action or response\n- Keep summary short\n- Return empty array if no action items\n- Return null if no meeting date\nEmail:\nHi team, our Q1 enterprise rollout is blocked on API rate limits and leadership needs a fix before launch. Can we schedule an urgent call on 2026-12-26 to approve the quota increase and confirm the timeline?"
+    }
+  ],
+  "stream": false,
+  "options": {
+    "num_predict": 1024
+  }
 }
